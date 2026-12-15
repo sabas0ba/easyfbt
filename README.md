@@ -293,7 +293,7 @@ OSC パケットの整形式性、および最終フレームの UDP JSON を許
 - **依存関係は最小限**: 実行時は `mediapipe` / `opencv-python` / `numpy` のみ(OSC・設定・UDP は標準ライブラリで自前実装)。開発用も `pytest` / `pytest-cov` / `ruff` のみ。
 - **SHA ピン留めを必須化**:
   - Python 依存は `requirements/*.lock` に全配布ファイルの SHA-256 を記録し、`pip --require-hashes` でのみインストール(ロックは `tools/gen_lock.py` で再生成)
-  - GitHub Actions は**フルコミットSHA**でピン留め(Dependabot が SHA ごと更新)
+  - GitHub Actions は**フルコミットSHA**でピン留め(更新は手動で SHA とバージョンコメントを書き換える)
   - コンテナのベースイメージは**ダイジェスト固定**
   - ML モデルはバージョン固定 URL + SHA-256 検証付きダウンロード(`tools/fetch_models.py`)。実行時の暗黙ダウンロードなし
 - CI の `GITHUB_TOKEN` は `contents: read` のみ、checkout は `persist-credentials: false`
